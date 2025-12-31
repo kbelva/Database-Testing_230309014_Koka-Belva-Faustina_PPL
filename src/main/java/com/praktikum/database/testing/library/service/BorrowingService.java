@@ -43,22 +43,26 @@ public class BorrowingService {
         logger.info("Memproses peminjaman buku - User: " + userId + ", Book: " + bookId);
 
         Optional<User> user = userDAO.findById(userId);
-        if (user.isEmpty()) throw new IllegalArgumentException("User tidak ditemukan dengan ID: " + userId);
+        if (user.isEmpty()) {
+            throw new IllegalArgumentException("User tidak ditemukan dengan ID: " + userId);
+        }
 
         if (!"active".equals(user.get().getStatus())) {
             throw new IllegalStateException("User account not active. Status: " + user.get().getStatus());
         }
 
-        int activeBorrowings = borrowingDAO.countActiveBorrowingsByUser(userId);
-        if (activeBorrowings >= 5) {
-            throw new IllegalStateException("Batas peminjaman maksimum tercapai (5 buku)");
-        }
-
         Optional<Book> book = bookDAO.findById(bookId);
-        if (book.isEmpty()) throw new IllegalArgumentException("Book tidak ditemukan dengan ID: " + bookId);
+        if (book.isEmpty()) {
+            throw new IllegalArgumentException("Book tidak ditemukan dengan ID: " + bookId);
+        }
 
         if (book.get().getAvailableCopies() <= 0) {
             throw new IllegalStateException("No copies available");
+        }
+
+        int activeBorrowings = borrowingDAO.countActiveBorrowingsByUser(userId);
+        if (activeBorrowings >= 5) {
+            throw new IllegalStateException("Batas peminjaman maksimum tercapai (5 buku)");
         }
 
         boolean decreased = bookDAO.decreaseAvailableCopies(bookId);
@@ -67,13 +71,11 @@ public class BorrowingService {
         }
 
         LocalDateTime now = LocalDateTime.now();
-        Timestamp borrowDate = Timestamp.valueOf(now);
         Timestamp dueDate = Timestamp.valueOf(now.plusDays(borrowDays));
 
         Borrowing borrowing = new Borrowing();
         borrowing.setUserId(userId);
         borrowing.setBookId(bookId);
-        borrowing.setBorrowDate(borrowDate);
         borrowing.setDueDate(dueDate);
         borrowing.setStatus("borrowed");
 

@@ -14,26 +14,15 @@ import java.sql.Timestamp;
 public class Borrowing {
 
     private Integer borrowingId;
-
     private Integer userId;
-
     private Integer bookId;
-
     private Timestamp borrowDate;
-
     private Timestamp dueDate;
-
     private Timestamp returnDate;
-
     private String status;
-
     private BigDecimal fineAmount;
-
     private Boolean finePaid;
-
     private String notes;
-
     private Timestamp createdAt;
-
     private Timestamp updatedAt;
 }

@@ -13,24 +13,14 @@ import java.sql.Timestamp;
 public class User {
 
     private Integer userId;
-
     private String username;
-
     private String email;
-
     private String fullName;
-
     private String phone;
-
     private String role;
-
     private String status;
-
     private Timestamp registrationDate;
-
     private Timestamp lastLogin;
-
     private Timestamp createdAt;
-
     private Timestamp updatedAt;
 }
